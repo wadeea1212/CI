@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+    <meta name="referrer" content="no-referrer">
+    <title>لوحة الإدارة | Creators &amp; Innovators</title>
+    <link rel="icon" href="WImage1.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+    <link rel="stylesheet" href="Wadmin.css">
+</head>
+<body>
+
+<header class="ad-top">
+    <div class="ad-brand">
+        <img src="logo-transparent.png" alt="">
+        <span>CI <b>|</b> لوحة الإدارة</span>
+    </div>
+    <div class="ad-user" id="ad-user" hidden>
+        <span class="ad-user-email" id="ad-email" dir="ltr"></span>
+        <button type="button" class="ad-btn ghost" id="ad-logout">تسجيل الخروج</button>
+    </div>
+</header>
+
+<main class="ad-main">
+
+    <!-- بوابة الدخول (للإدارة فقط: بريد + كلمة مرور، بلا Google وبلا إنشاء حساب) -->
+    <section class="ad-card ad-login" id="ad-login">
+        <h1>دخول فريق الإدارة</h1>
+        <p class="ad-muted">هذه البوابة مخصّصة لمشرفي الموقع فقط. حسابات الزوّار لا تمنح أي صلاحية هنا.</p>
+        <form id="ad-login-form" novalidate>
+            <div class="ad-error" id="ad-login-error" role="alert"></div>
+            <label for="ad-login-email">البريد الإلكتروني</label>
+            <input type="email" id="ad-login-email" autocomplete="username" dir="ltr" required>
+            <label for="ad-login-pass">كلمة المرور</label>
+            <input type="password" id="ad-login-pass" autocomplete="current-password" dir="ltr" required>
+            <button type="submit" class="ad-btn primary" id="ad-login-btn">دخول</button>
+        </form>
+    </section>
+
+    <!-- لوحة الطلبات -->
+    <section id="ad-app" hidden>
+        <div class="ad-stats" id="ad-stats"></div>
+
+        <div class="ad-toolbar">
+            <input type="search" id="ad-search" placeholder="بحث بالاسم أو الشركة أو البريد أو نص الرسالة...">
+            <select id="ad-filter-status" aria-label="الحالة">
+                <option value="">كل الحالات</option>
+                <option value="new">جديد</option>
+                <option value="in_progress">قيد المعالجة</option>
+                <option value="done">مكتمل</option>
+            </select>
+            <select id="ad-filter-source" aria-label="المصدر">
+                <option value="">كل المصادر</option>
+                <option value="contact">تواصل معنا</option>
+                <option value="consultation">طلب استشارة</option>
+            </select>
+            <button type="button" class="ad-btn" id="ad-refresh">تحديث</button>
+            <button type="button" class="ad-btn" id="ad-export">تصدير CSV</button>
+        </div>
+
+        <div class="ad-msg" id="ad-msg" role="status" aria-live="polite"></div>
+        <div class="ad-list" id="ad-list"></div>
+        <p class="ad-empty" id="ad-empty" hidden>لا توجد طلبات مطابقة.</p>
+    </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="Wconfig.js"></script>
+<script src="Wsupabase.js"></script>
+<script src="Wadmin.js"></script>
+</body>
+</html>

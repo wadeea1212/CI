@@ -1,0 +1,203 @@
+/* =========================================================
+   CI – Creators & Innovators | Wcalc.css
+   تنسيق حاسبة تركيبة مسحوق الغسيل (محصور داخل #calc-app)
+   ========================================================= */
+
+.calc-section { padding: 90px 5%; }
+
+#calc-app {
+    --bg: #f4f6f8; --card: #fff; --tx: #1b1f24; --mu: #5b6573;
+    --bd: #d5dbe3; --ac: #0a6cff; --ok: #12805c; --bad: #c62828; --in: #eef1f5;
+    max-width: 720px;
+    margin-inline: auto;
+    color: var(--tx);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+#calc-app *, #calc-app *::before, #calc-app *::after { box-sizing: border-box; }
+
+#calc-app h1{font-size:19px;margin:4px 0 2px}
+#calc-app .sub{color:var(--mu);font-size:13px;margin:0 0 10px}
+#calc-app .card{background:#fff;border:1px solid var(--bd);border-radius:6px;padding:10px;margin-bottom:10px;transition:border-color .3s ease}
+#calc-app .card:hover{border-color:#7c3aed}
+#calc-app .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
+#calc-app label{display:block;font-size:12px;color:var(--mu)}
+#calc-app input[type=number],#calc-app input[type=text],#calc-app input:not([type]),#calc-app select{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--in);color:var(--tx);font:inherit;font-size:14px}
+#calc-app .top{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+#calc-app .top input[type=checkbox]{width:20px;height:20px;flex:none}
+#calc-app .nm{font-weight:600}
+#calc-app .url{margin-bottom:8px;font-size:12px!important;direction:ltr;text-align:left}
+#calc-app .ib{flex:none;width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--bd);border-radius:8px;background:var(--in);color:var(--ac);text-decoration:none;font-size:16px;cursor:pointer}
+#calc-app .mat.off{opacity:.55}
+#calc-app .res{margin-top:8px;font-size:13px;font-weight:600;color:var(--ok);min-height:19px}
+#calc-app .btns{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+#calc-app button.b{padding:9px 14px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-size:14px;cursor:pointer}
+#calc-app button.p{background:var(--ac);border-color:var(--ac);color:#fff}
+#calc-app .sc{overflow-x:auto}
+#calc-app table{border-collapse:collapse;width:100%;font-size:13px}
+#calc-app th,#calc-app td{padding:6px 5px;border-bottom:1px solid var(--bd);text-align:center;white-space:nowrap}
+#calc-app th:first-child,#calc-app td:first-child{text-align:start}
+#calc-app .ok{color:var(--ok);font-weight:600}
+#calc-app .big{font-size:34px;font-weight:700;line-height:1.1}
+#calc-app .mu{font-size:12px;color:var(--mu)}
+#calc-app .bad{color:var(--bad);font-weight:600}
+#calc-app .msg{padding:8px 10px;border-radius:8px;background:var(--in);font-size:13px;margin-bottom:8px}
+#calc-app .msg.e{color:var(--bad)}
+#calc-app .note{font-size:12px;color:var(--mu);line-height:1.7}
+
+/* =========================================================
+   أزرار «حفظ التركيبة الحالية» و«عرض سجل التجارب» + النافذة المنبثقة
+   ========================================================= */
+#calc-app .calc-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+#calc-app .calc-save-msg { min-height: 18px; margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--ok); text-align: center; }
+
+#calc-app .log-open-btn,
+#calc-app .log-save-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 16px; border-radius: 12px;
+    font: inherit; font-size: 14px; font-weight: 700;
+    cursor: pointer; white-space: nowrap;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+#calc-app .log-open-btn {
+    border: 1px solid rgba(201, 162, 74, 0.7);
+    background: linear-gradient(135deg, #7c3aed, #4f46e5); color: #fff;
+    box-shadow: 0 6px 16px rgba(91, 33, 182, 0.3);
+}
+#calc-app .log-save-btn {
+    width: 100%; justify-content: center; padding: 13px 16px; font-size: 15px;
+    border: 1px solid #c9a24a;
+    background: linear-gradient(135deg, #e8cc84, #c9a24a); color: #120b24;
+    box-shadow: 0 6px 16px rgba(201, 162, 74, 0.3);
+}
+#calc-app .log-open-btn:hover, #calc-app .log-save-btn:hover { transform: translateY(-2px); }
+#calc-app .log-open-count {
+    min-width: 24px; padding: 1px 8px; border-radius: 999px;
+    background: #e8cc84; color: #120b24; font-size: 12px; font-weight: 800; text-align: center;
+}
+
+.cilog-overlay {
+    position: fixed; inset: 0; z-index: 10000;
+    display: none; align-items: center; justify-content: center;
+    padding: 20px;
+    background: rgba(12, 8, 28, 0.62);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.cilog-overlay.open { display: flex; animation: cilogFade 0.2s ease; }
+
+.cilog-modal {
+    display: flex; flex-direction: column;
+    width: min(820px, 100%); max-height: 88vh;
+    background: #f6f6fa; color: #14121f;
+    border: 1px solid rgba(128, 82, 255, 0.35);
+    border-radius: 20px; overflow: hidden;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+    animation: cilogPop 0.25s ease;
+}
+.cilog-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 18px 22px;
+    background: linear-gradient(135deg, #120b24, #2a1658);
+    border-bottom: 2px solid #c9a24a;
+}
+.cilog-head h2 { margin: 0; font-size: 20px; color: #f5f3ff; }
+.cilog-sub { margin: 2px 0 0; font-size: 13px; color: #cfc8ee; }
+.cilog-close {
+    flex: none; width: 38px; height: 38px; border-radius: 50%;
+    border: 1px solid rgba(232, 204, 132, 0.6); background: rgba(255, 255, 255, 0.08);
+    color: #e8cc84; font-size: 24px; line-height: 1; cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+.cilog-close:hover { background: rgba(232, 204, 132, 0.2); transform: rotate(90deg); }
+
+.cilog-body { padding: 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+
+.cilog-item { background: #fff; border: 1px solid #dedce8; border-radius: 6px; padding: 14px 16px; box-shadow: none; transition: border-color .3s ease; }
+.cilog-item:hover { border-color: #7c3aed; }
+.cilog-item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.cilog-item h3 { margin: 0 0 2px; font-size: 16px; color: #14121f; }
+.cilog-meta { font-size: 12.5px; color: #5f5b75; }
+.cilog-ctx { margin: 10px 0 0; font-size: 12.5px; color: #5f5b75; }
+
+.cilog-sums { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.cilog-sum { padding: 10px 12px; border-radius: 12px; background: #f3f2fa; }
+.cilog-sum h4 { margin: 0 0 6px; font-size: 13px; color: #5b21b6; }
+.cilog-kv { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
+.cilog-kv span { font-size: 11.5px; color: #5f5b75; }
+.cilog-kv b { display: block; font-size: 14px; color: #14121f; }
+.cilog-none { margin: 0; font-size: 12.5px; color: #8a86a0; }
+
+.cilog-tablewrap { margin-top: 12px; overflow-x: auto; }
+.cilog-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.cilog-table th { padding: 7px 8px; text-align: center; background: #120b24; color: #f5f3ff; font-weight: 700; white-space: nowrap; }
+.cilog-table th:first-child { text-align: start; border-start-start-radius: 8px; }
+.cilog-table th:last-child { border-start-end-radius: 8px; }
+.cilog-table td { padding: 6px 8px; text-align: center; border-bottom: 1px solid #ece9f6; white-space: nowrap; }
+.cilog-table td:first-child { text-align: start; white-space: normal; }
+
+.cilog-del { padding: 6px 14px; border-radius: 8px; border: 1px solid rgba(198, 40, 40, 0.5); background: transparent; color: #c62828; font: inherit; font-size: 13px; cursor: pointer; }
+.cilog-del:hover { background: rgba(198, 40, 40, 0.08); }
+
+.cilog-empty { text-align: center; padding: 46px 16px; color: #5f5b75; }
+.cilog-empty p { margin: 0 0 4px; font-size: 16px; font-weight: 700; color: #3f3b55; }
+.cilog-empty small { font-size: 13px; }
+
+@keyframes cilogFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cilogPop { from { opacity: 0; transform: translateY(14px) scale(0.97); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 600px) {
+    .cilog-overlay { padding: 12px; }
+    .cilog-modal { max-height: 92vh; border-radius: 16px; }
+    .cilog-head { padding: 14px 16px; }
+    .cilog-body { padding: 12px; }
+    .cilog-sums { grid-template-columns: 1fr; }
+}
+
+/* =========================================================
+   حقول الإدخال: غلاف خاص (.calc-field) وشبكة خاصة (.calc-grid)
+   محصورة داخل #calc-app حتى لا تتعارض مع تنسيقات الموقع
+   ========================================================= */
+#calc-app .calc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px 14px;
+    align-items: stretch;
+}
+
+#calc-app label.calc-field {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;   /* يثبّت المربعات على خط واحد حتى لو اختلف طول العناوين */
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--mu);
+}
+
+#calc-app label.calc-field > input,
+#calc-app label.calc-field > select {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    margin: 0;
+    padding: 11px 14px;
+    border: 1px solid var(--bd);
+    border-radius: 10px;
+    background: var(--in);
+    color: var(--tx);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+#calc-app label.calc-field > input:focus,
+#calc-app label.calc-field > select:focus {
+    outline: 2px solid var(--ac);
+    outline-offset: 1px;
+    background: var(--card);
+}
